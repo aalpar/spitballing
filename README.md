@@ -1,7 +1,7 @@
 # Spitballing
 
-[![test](https://github.com/aalpar/spitballing/actions/workflows/test.yml/badge.svg)](https://github.com/aalpar/spitballing/actions/workflows/test.yml)
-[![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Faalpar%2Fspitballing%2Fmaster%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
+[![test](https://github.com/aalpar/spitballing-plugin/actions/workflows/test.yml/badge.svg)](https://github.com/aalpar/spitballing-plugin/actions/workflows/test.yml)
+[![version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Faalpar%2Fspitballing-plugin%2Fmaster%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version)](.claude-plugin/plugin.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 A [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) plugin for
@@ -42,7 +42,7 @@ against an obvious-set control. The results table is not yet filled in.
 ## Install
 
 ```
-/plugin marketplace add aalpar/spitballing
+/plugin marketplace add aalpar/spitballing-plugin
 /plugin install spitballing@spitballing-marketplace
 ```
 
@@ -111,7 +111,7 @@ misreading as data before sampling began.
 ## Development
 
 ```
-git clone https://github.com/aalpar/spitballing && cd spitballing
+git clone https://github.com/aalpar/spitballing-plugin && cd spitballing-plugin
 make install   # register this checkout as a marketplace; install or update the plugin
 ```
 
