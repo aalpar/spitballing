@@ -126,9 +126,13 @@ breadth is fine; independence isn't load-bearing here.
 Supply three judgments per candidate, yourself or via a judge agent at scale:
 
 - `nearest_obvious_cluster`: the `obvious_clusters[*].label` in `map.json` the
-  candidate falls into, or `null` (entries are objects, not bare strings). Judge
-  against the map; re-polling a fresh panel reveals the candidate and biases the
-  answer.
+  candidate lands in, or `null` (entries are objects, not bare strings). Ask of
+  each cluster separately, yes or no: does the candidate use the same mechanism
+  as the cluster's members (its `roles`, where recorded), every part of it? The
+  label is a cluster answered yes (the first, if several); `null` if none.
+  Sharing part of a mechanism, or being closer to one cluster than the others,
+  is a no. Judge against the map; re-polling a fresh panel reveals the
+  candidate and biases the answer.
 - `value_score` (0–1) vs. `fulfillment_criterion`. List every
   `hard_constraints` entry the candidate breaks in `violates`.
 - `fringe_proximity` (0–1): closeness to `negative_fringe`.
