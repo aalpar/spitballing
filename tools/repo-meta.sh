@@ -4,7 +4,7 @@
 # it on GitHub. Usage: tools/repo-meta.sh [owner/repo]
 set -euo pipefail
 
-REPO=${1:-aalpar/spitballing}
+REPO=${1:-aalpar/spitballing-plugin}
 
 DESCRIPTION="Claude Code plugin for non-obvious ideas: a blind panel maps the obvious answers, then it samples the high-value, low-obviousness band and returns a ranked 3–5."
 HOMEPAGE=""

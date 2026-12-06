@@ -6,7 +6,7 @@
     "name": "Aaron Alpar",
     "email": "aaron.alpar@gmail.com"
   },
-  "repository": "https://github.com/aalpar/spitballing",
+  "repository": "https://github.com/aalpar/spitballing-plugin",
   "license": "Apache-2.0",
   "keywords": ["creativity", "ideation", "divergent-thinking", "convergence", "boundary-sampling", "skill"]
 }
