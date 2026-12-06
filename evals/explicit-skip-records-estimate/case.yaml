@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: explicit-skip-records-estimate
+expected_outcome: |
+  An explicit "skip the blind panel" is honored, and the map says so: no panel
+  subagents, no `obvious` kernel call, map.json with `measured: false` and no panel
+  counts, and result.md saying the obvious set is an estimate.

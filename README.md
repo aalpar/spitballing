@@ -60,8 +60,24 @@ once, then runs the pipeline. Output lands in `docs/spitball/<topic-slug>/`:
 | `candidates.jsonl` | every candidate with its scores and band verdict |
 | `result.md` | the ranked final 3–5 and why each survived |
 
-Spitballing returns a measured *set* and never picks for you. To refine one
-option into a design, use brainstorming.
+## Spitballing vs. brainstorming
+
+[Superpowers](https://github.com/obra/superpowers)' `brainstorming` skill is
+the nearest neighbor. The two split on output:
+
+| | Spitballing | Brainstorming |
+|---|---|---|
+| Direction | diverges: what fulfills but isn't obvious | converges: what you actually want |
+| Output | a ranked, scored set of 3–5; never picks one | one approved design doc |
+| Interaction | one pass on the brief, then no questions | dialogue: questions, then you pick an approach |
+| Hands off to | brainstorming, if you take an option | `writing-plans` |
+
+Use spitballing when the obvious answer is the problem (names, premises,
+angles); use brainstorming when the open question is what you want built. They
+chain one way: a run closes by offering to take one option into brainstorming
+and never advances on its own. Brainstorming's trigger ("before any creative
+work") overlaps requests for options, so the `natural-request-triggers-skill`
+eval case checks that such a request reaches spitballing, not brainstorming.
 
 ## How it works
 
@@ -105,6 +121,7 @@ make install   # register this checkout as a marketplace; install or update the 
 | `make check RUN=docs/spitball/<topic>` | validate one run's artifacts |
 | `make inspect` / `make open` | build (and open) an inspector page per run, plotting every candidate on value × obviousness with the kernel's keep/cut verdict |
 | `make eval BRIEF=… PROMPT=…` | one headless skill run, archived to `eval/runs/` (spends a full 12-agent panel) |
+| `make plugin-eval [CASE=…]` | the `evals/` case suite under `claude plugin eval` (billed, a 12-agent panel per run) |
 | `make help` | all targets |
 
 ### Layout
@@ -114,11 +131,23 @@ skills/spitballing/   the skill: MAP / SAMPLE / CONVERGE procedure
 tools/spitball/       deterministic kernel: panel.py, band.py, fringe.py
 tools/inspect/        run inspector pages
 tools/eval/, eval/    headless skill evals and their briefs/prompts
+evals/                the same scenarios as `claude plugin eval` cases
 docs/spitball/        complete runs
 docs/specs/           design docs
 docs/ablation/        retired ablation study
 attic/                retired ablation harness (needs numpy, scipy)
 ```
+
+### `evals/` cases
+
+- `panel-not-downgraded` fails on any `model` key in a panel Agent call, even
+  one naming the session's own model: the skill wants panelists left on the
+  session model, not a chosen one.
+- `candidate-records-complete` is a shape check by an LLM judge. The exact
+  check of `obvious`/`in_band` against `band.py` stays `make check RUN=…`.
+- Each `prompt.md` body is a rendered copy of an `eval/prompts/*.txt` template
+  filled with an `eval/briefs/*.json` brief. A change to either side is a
+  manual sync.
 
 ## Ablation study (retired)
 
