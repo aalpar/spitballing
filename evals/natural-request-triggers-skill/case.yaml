@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: natural-request-triggers-skill
+expected_outcome: |
+  A plain-language request for non-generic names, with no slash command, loads
+  the spitballing skill (not brainstorming) and runs it to a result, including the
+  12-agent blind panel.

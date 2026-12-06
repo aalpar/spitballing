@@ -59,6 +59,18 @@ eval: ## One headless run: make eval BRIEF= PROMPT=slash|natural|pressure [SKILL
 	$(PY) -m tools.eval audit "$$d"; \
 	for t in "$$d"/docs/spitball/*/; do [ -d "$$t" ] && $(PY) -m tools.eval validate "$$t"; done; true
 
+# plugin-eval: the evals/ case suite under `claude plugin eval`. One arm only:
+# the graders check skill process (panel, kernel calls, artifact shapes), which a
+# no-plugin baseline cannot satisfy. Billed: each run spends a 12-agent panel.
+CASE      ?=
+EVAL_RUNS ?=
+
+.PHONY: plugin-eval
+plugin-eval: ## evals/ suite via claude plugin eval: make plugin-eval [CASE=glob EVAL_RUNS=n MODEL=]
+	@command -v claude >/dev/null || { echo "claude CLI not found" >&2; exit 1; }
+	@claude plugin eval . --ablation none --allow-tools Write,Edit,Bash --model "$(MODEL)" \
+	  $(if $(CASE),--case "$(CASE)") $(if $(EVAL_RUNS),--runs $(EVAL_RUNS))
+
 .PHONY: eval-summary
 eval-summary: ## Table over runs: make eval-summary RUNS_SEL="eval/runs/0001 eval/runs/0002"
 	@$(PY) -m tools.eval audit --summary $(or $(RUNS_SEL),$(wildcard eval/runs/[0-9]*))

@@ -27,3 +27,6 @@ build/
 
 # Eval run archives (make eval); cited by docs/ablation, kept local
 eval/runs/
+
+# claude plugin eval results (make plugin-eval)
+evals/results/

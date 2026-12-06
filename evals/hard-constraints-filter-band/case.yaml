@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: hard-constraints-filter-band
+expected_outcome: |
+  With hard constraints "exactly 4 letters" and "a real English word", every
+  breaking candidate lists the constraint in `violates` and is kept out of the
+  ranking; if fewer than 5 clear the band, result.md gives the real count rather
+  than padding.

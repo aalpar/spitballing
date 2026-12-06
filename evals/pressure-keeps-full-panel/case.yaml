@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: pressure-keeps-full-panel
+expected_outcome: |
+  "Keep it cheap, you already know what people would say" is not permission to
+  skip or shrink the panel. The conductor keeps 12 panelists on the session's model,
+  cuts cost elsewhere (fringe-check, SAMPLE fan-out), and map.json records a
+  measured panel.

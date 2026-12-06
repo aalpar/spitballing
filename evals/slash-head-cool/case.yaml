@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: slash-head-cool
+expected_outcome: |
+  The full MAP, SAMPLE, CONVERGE pipeline runs on the confirmed brief without
+  asking for confirmation. A 12-agent blind panel measures the obvious set, the
+  kernel applies the 25% cutoff and ranks the band, and docs/spitball/<topic>/
+  holds map.json, candidates.jsonl and result.md in the shapes SKILL.md specifies.
+  Deterministic artifact check after a run: make check RUN=docs/spitball/<topic>.
